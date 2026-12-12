@@ -392,6 +392,9 @@ app.use((err, req, res, next) => {
   res.status(bad ? 400 : 500).json({ error: bad ? "Invalid request" : "Internal server error" });
 });
 
-app.listen(PORT, "0.0.0.0", () => {
+app.listen(PORT, "0.0.0.0", (err) => {
+  // Express 5 passes listen failures (EADDRINUSE, etc.) to this callback
+  // instead of throwing. Re-throw so a failed bind still crashes the process.
+  if (err) throw err;
   console.log("Life Simulator v2 running on port " + PORT);
 });
